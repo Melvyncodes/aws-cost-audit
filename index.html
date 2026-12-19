@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monthbook · AWS cost audit</title><link rel="stylesheet" href="./style.css">
+<main><header><h1>Monthbook</h1><p>Trace a monthly AWS bill change back to the services behind it.</p></header>
+<section><label for="file">Open a saved Cost Explorer JSON report</label><p>Two consecutive months, grouped by service, with USD unblended cost. The file stays in this tab.</p><input type="file" id="file" accept=".json,application/json"><button id="sample">Use sample report</button></section>
+<article aria-live="polite"><h2 id="source">Loading sample…</h2><p id="summary"></p><div id="ledger"></div></article></main><script type="module" src="./app.mjs"></script></html>

@@ -1,0 +1,83 @@
+{
+  "GroupDefinitions": [
+    {
+      "Type": "DIMENSION",
+      "Key": "SERVICE"
+    }
+  ],
+  "ResultsByTime": [
+    {
+      "TimePeriod": {
+        "Start": "2026-09-01",
+        "End": "2026-10-01"
+      },
+      "Estimated": false,
+      "Groups": [
+        {
+          "Keys": [
+            "Amazon EC2"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "80",
+              "Unit": "USD"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon S3"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "24.50",
+              "Unit": "USD"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "TimePeriod": {
+        "Start": "2026-10-01",
+        "End": "2026-11-01"
+      },
+      "Estimated": false,
+      "Groups": [
+        {
+          "Keys": [
+            "Amazon EC2"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "120",
+              "Unit": "USD"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "Amazon S3"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "20",
+              "Unit": "USD"
+            }
+          }
+        },
+        {
+          "Keys": [
+            "AWS Lambda"
+          ],
+          "Metrics": {
+            "UnblendedCost": {
+              "Amount": "8",
+              "Unit": "USD"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
