@@ -16,7 +16,22 @@ async function display(name, read) {
       const tr = body.insertRow();
       for (const value of [row.name,...[row.before,row.after,row.change].map(dollars)]) tr.insertCell().textContent = value;
     }
-    byId("ledger").replaceChildren(table);
+    const filter=document.createElement("input");
+    filter.type="search";
+    filter.placeholder="Filter services";
+    filter.setAttribute("aria-label","Filter services");
+    const count=document.createElement("p");
+    count.setAttribute("role","status");
+    filter.oninput=()=>{
+      const term=filter.value.trim().toLowerCase();
+      let visible=0;
+      for(const row of body.rows){
+        row.hidden=!row.cells[0].textContent.toLowerCase().includes(term);
+        if(!row.hidden)visible++;
+      }
+      count.textContent=term?visible+" matching services · Summary includes all services.":"";
+    };
+    byId("ledger").replaceChildren(filter,count,table);
   } catch (error) {
     if (revision !== current) return;
     byId("source").textContent = "Report could not be opened";
@@ -34,3 +49,4 @@ byId("file").onchange = event => {
 };
 byId("sample").onclick = sample;
 sample();
+
